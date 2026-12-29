@@ -256,6 +256,16 @@ installApp:
   IfErrors installFailed
   File "${proStationSeed}"
   IfErrors installFailed
+  StrCpy $installStep "预装站内供应商通道"
+  SetOutPath "$INSTDIR\app\data\providers"
+  IfErrors installFailed
+  File "${proStationSeed}"
+  IfErrors installFailed
+  StrCpy $installStep "预装站内供应商通道"
+  SetOutPath "$INSTDIR\app\data\providers"
+  IfErrors installFailed
+  File "${proStationSeed}"
+  IfErrors installFailed
   StrCpy $installStep "设置应用启动目录"
   SetOutPath "$INSTDIR\app\bin"
   IfErrors installFailed

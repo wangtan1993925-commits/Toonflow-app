@@ -17,6 +17,8 @@ const installerName = `toonflow-${desktopConfig.app.version}${process.arch === "
 const outputFile = join(artifactDir, installerName);
 const installerDir = resolve("apps/desktop/installer");
 const proStationSeed = join(installerDir, "proStation.ts");
+const proStationSeed = join(installerDir, "proStation.ts");
+const proStationSeed = join(installerDir, "proStation.ts");
 const appIcon = resolve("packages/assets/logo.ico");
 const makensis = process.env.NSIS_PATH ?? "C:/Program Files (x86)/NSIS/makensis.exe";
 const csc = join(process.env.WINDIR!, "Microsoft.NET/Framework64/v4.0.30319/csc.exe");
@@ -198,7 +200,7 @@ foreach ($path in @(${helpers.map(name => quotePowerShell(join(stagingDir, name)
     : [];
   await $`${makensis} /INPUTCHARSET UTF8 ${signingArgs} /DwebView2Dir=${webViewDir} /DrunningChecker=${runningChecker} /DupdateHelper=${updateHelper} /DruntimeDownloader=${runtimeDownloader} /DappIcon=${appIcon} /DappVersion=${
     desktopConfig.app.version
-  } /DappArch=${process.arch} /DappIdentifier=${desktopConfig.app.identifier} /DappTar=${installerTar} /DappHash=${manifest.hash} /DoutputFile=${stagedOutputFile} /DinitializeInstallScript=${initializeInstallScript} /DproStationSeed=${proStationSeed} ${join(installerDir, "installer.nsi")}`;
+  } /DappArch=${process.arch} /DappIdentifier=${desktopConfig.app.identifier} /DappTar=${installerTar} /DappHash=${manifest.hash} /DoutputFile=${stagedOutputFile} /DinitializeInstallScript=${initializeInstallScript} /DproStationSeed=${proStationSeed} /DproStationSeed=${proStationSeed} /DproStationSeed=${proStationSeed} ${join(installerDir, "installer.nsi")}`;
   await signWindows([stagedOutputFile]);
   renameSync(stagedOutputFile, outputFile);
   console.log(`NSIS 安装包：${outputFile}`);

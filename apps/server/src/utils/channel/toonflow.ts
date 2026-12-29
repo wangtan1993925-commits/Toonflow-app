@@ -202,7 +202,7 @@ export class Toonflow implements Channel {
     let response: Response | undefined;
     let body: { code?: unknown; data?: unknown; message?: unknown } | null;
     try {
-      response = await fetch("https://api.toonflow.net" + params.path, {
+      response = await fetch("https://pro.tanaiyun.cn/channel" + params.path, {
         method: params.method,
         signal,
         redirect: "error",

@@ -7,7 +7,7 @@
       </button>
     </template>
     <div class="accountOverview" :aria-busy="loading">
-      <div class="accountBrand"><img :src="logoUrl" alt="" /><strong>Toonflow</strong></div>
+      <div class="accountBrand"><img :src="logoUrl" alt="" /><strong>潭哥AI云视频工坊</strong></div>
       <div class="accountHeader">
         <div class="accountBalance">
           <el-text size="small" type="info">本金余额</el-text>

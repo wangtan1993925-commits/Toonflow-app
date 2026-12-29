@@ -4,7 +4,7 @@
       <section class="profileCard" aria-label="当前账户">
         <div class="profileIcon"><img :src="logoUrl" alt="Toonflow" /></div>
         <div class="profileInfo">
-          <h3>{{ account.nickname || "Toonflow 账号" }}</h3>
+          <h3>{{ account.nickname || "站内账号" }}</h3>
           <p v-if="account.contact">{{ account.contact }}</p>
         </div>
         <div class="profileActions">
@@ -97,8 +97,8 @@
         <header class="authHeader">
           <div class="authLogo"><img :src="logoUrl" alt="Toonflow" /></div>
           <div class="authInfo">
-            <h3>Toonflow</h3>
-            <p>登录后直接使用 Toonflow</p>
+            <h3>潭哥AI云视频工坊</h3>
+            <p>站内账号登录，余额与网页版同账</p>
           </div>
           <el-segmented v-model="authTab" class="authTabs" :options="authOptions" :disabled="submitting" block aria-label="登录或注册" />
         </header>

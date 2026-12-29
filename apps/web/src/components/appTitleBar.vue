@@ -41,7 +41,7 @@
       </el-dropdown>
     </nav>
     <template #actions>
-      <el-popover v-if="!publicWeb" trigger="click" placement="bottom-end" title="微信扫码加群或洽谈商务合作" :width="236">
+      <el-popover v-if="false" trigger="click" placement="bottom-end" title="微信扫码加群或洽谈商务合作" :width="236">
         <template #reference>
           <button type="button" class="actionButton">加入交流群</button>
         </template>

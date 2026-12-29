@@ -76,7 +76,7 @@ const currentTool = computed(() => canvasTools[selectedTool.value]);
 const toolHint = computed(() => `${translate(currentTool.value.label)} → ${translate(canvasTools[currentTool.value.next].label)}`);
 
 // 帮助菜单里都是 Toonflow 官方的教程、反馈表、交流群与商务合作；多租户站点有自己的名称与标识，不显示帮助按钮。
-const hasHelp = computed(() => !publicWeb.value && props.buttons.includes("help"));
+const hasHelp = computed(() => false && props.buttons.includes("help"));
 const helpVisible = ref(false);
 const contactVisible = ref(false);
 const contactType = ref<"community" | "business">("community");
