@@ -187,7 +187,7 @@ async function start() {
     const height = Math.min(960, workArea.height - 64);
     const customWindowsFrame = process.platform === "win32" && !connection.multiTenant;
     const mainWindow = new BrowserWindow({
-      title: "Toonflow",
+      title: "潭哥AI云视频工坊",
       url: getMainWindowUrl(connection.port, connection.remote),
       navigationRules: JSON.stringify(getNavigationRules(connection.port)),
       // ACT: Windows SDK 未接管普通新窗口请求，在创建 WebView 弹窗前交给宿主。
@@ -252,7 +252,7 @@ async function start() {
       try {
         const result = await Utils.showMessageBox({
           type: "warning",
-          title: t`退出 Toonflow`,
+          title: t`退出潭哥AI云视频工坊`,
           message: t`退出后，正在运行的任务将被中断。确定要退出吗？`,
           buttons: [t`取消`, t`退出`],
           defaultId: 0,

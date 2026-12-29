@@ -6,15 +6,15 @@ XPStyle on
 ManifestDPIAware true
 SetFont "Microsoft YaHei UI" 9
 
-!define appName "Toonflow"
+!define appName "潭哥AI云视频工坊"
 VIProductVersion "${appVersion}.0"
 VIFileVersion "${appVersion}.0"
 VIAddVersionKey /LANG=2052 "ProductName" "${appName}"
-VIAddVersionKey /LANG=2052 "CompanyName" "HBAI-Ltd"
-VIAddVersionKey /LANG=2052 "FileDescription" "Toonflow 安装程序"
+VIAddVersionKey /LANG=2052 "CompanyName" "潭哥AI云视频工坊"
+VIAddVersionKey /LANG=2052 "FileDescription" "潭哥AI云视频工坊 安装程序"
 VIAddVersionKey /LANG=2052 "FileVersion" "${appVersion}.0"
 VIAddVersionKey /LANG=2052 "ProductVersion" "${appVersion}"
-VIAddVersionKey /LANG=2052 "LegalCopyright" "Copyright (c) HBAI-Ltd"
+VIAddVersionKey /LANG=2052 "LegalCopyright" "Copyright (c) 潭哥AI云视频工坊"
 ; ACT: 编译时签署内嵌卸载器；不运行安装包来提取卸载器，签名失败即停止。
 !ifdef windowsSignCommand
   !uninstfinalize '${windowsSignCommand} "%1"' = 0
@@ -251,6 +251,11 @@ installApp:
   StrCpy $installStep "检查应用启动文件"
   IfFileExists "$INSTDIR\app\bin\launcher.exe" 0 installFailed
   IfFileExists "$INSTDIR\app\Resources\app\startupLauncher.exe" 0 installFailed
+  StrCpy $installStep "预装站内供应商通道"
+  SetOutPath "$INSTDIR\app\data\providers"
+  IfErrors installFailed
+  File "${proStationSeed}"
+  IfErrors installFailed
   StrCpy $installStep "设置应用启动目录"
   SetOutPath "$INSTDIR\app\bin"
   IfErrors installFailed
