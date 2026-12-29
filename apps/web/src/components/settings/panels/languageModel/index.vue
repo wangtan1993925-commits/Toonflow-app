@@ -1,8 +1,7 @@
 <template>
   <div class="providerList">
     <div class="itemList">
-      <!-- C档：官方云模型卡隐藏 -->
-
+      <toonflowProviderCard scope="text" :provider="customProviders.find(item => item.id.toLowerCase() === 'toonflow')" />
       <el-card v-for="item in visibleProviders" :key="item.id" class="providerItem" shadow="never">
         <div class="providerHeader">
           <div v-if="item.icon" class="providerMark" aria-hidden="true">
