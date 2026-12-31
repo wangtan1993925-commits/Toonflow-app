@@ -62,7 +62,7 @@ function filesOf(task: any): FileRef[] {
   return arr.filter((x: any) => x?.path && x?.mimeType);
 }
 
-export default {
+const definition: any = {
   id: "proStation",
   label: "pro站通道（站内计费·参考图全支持）",
   kind: "media",
@@ -304,7 +304,7 @@ export default {
     },
     {
       "id": "aldebaran-seedance-2.5-flash-480p",
-      "label": "Seedance 2.5 Flash·480P 即梦满参按秒 · 690 Credits/request",
+      "label": "Seedance 2.5 Flash·480P 即梦满参按秒 · 35 Credits/秒",
       "type": "video",
       "mode": [
         "text",
@@ -724,7 +724,7 @@ export default {
     },
     {
       "id": "aldebaran-seedance-2.0-full",
-      "label": "Seedance 2.0·480P/720P 即梦官链 · 570 Credits/request",
+      "label": "Seedance 2.0·480P/720P 即梦官链 · 35 Credits/秒",
       "type": "video",
       "mode": [
         "text",
@@ -761,7 +761,7 @@ export default {
     },
     {
       "id": "antares-happywan",
-      "label": "HappyWan·按秒 官方折扣兜底 · 5400 Credits/request",
+      "label": "HappyWan·按秒 官方折扣兜底 · 53 Credits/秒",
       "type": "video",
       "mode": [
         "text",
@@ -1203,7 +1203,7 @@ export default {
     },
     {
       "id": "aldebaran-muse-2.0",
-      "label": "Muse Video 2.0 按秒 · 420 Credits/request",
+      "label": "Muse Video 2.0 按秒 · 21 Credits/秒",
       "type": "video",
       "mode": [
         "text",
@@ -1523,7 +1523,7 @@ export default {
     },
     {
       "id": "orion-happywan-prime-qs",
-      "label": "HappyWan Prime·480P/720P/1080P 按秒特价 · 3375 Credits/request",
+      "label": "HappyWan Prime·480P/720P/1080P 按秒特价 · 57 Credits/秒",
       "type": "video",
       "mode": [
         "text",
@@ -1592,7 +1592,7 @@ export default {
     },
     {
       "id": "orion-minimax-h3-me",
-      "label": "MiniMax H3·480P/768P 按秒 · 120 Credits/request",
+      "label": "MiniMax H3·480P/768P 按秒 · 12 Credits/秒",
       "type": "video",
       "mode": [
         "text",
@@ -1846,7 +1846,7 @@ export default {
     },
     {
       "id": "maia-kling-4.5-reference-480p",
-      "label": "Kling 4.5·480P 全能参考 · 450 Credits/request",
+      "label": "Kling 4.5·480P 全能参考 · 480 Credits/request",
       "type": "video",
       "mode": [
         "text",
@@ -1993,7 +1993,7 @@ export default {
     },
     {
       "id": "acrux-happywan",
-      "label": "HappyWan·480P/720P/1080P 稳定原生 · 1980 Credits/request",
+      "label": "HappyWan·480P/720P/1080P 稳定原生 · 66 Credits/秒",
       "type": "video",
       "mode": [
         "text",
@@ -2257,7 +2257,7 @@ export default {
     },
     {
       "id": "cygnus-seedance-2.6-flash-a-720p",
-      "label": "Seedance 2.6 Flash·720P 特价 · 480 Credits/request",
+      "label": "Seedance 2.6 Flash·720P 特价 · 450 Credits/request",
       "type": "video",
       "mode": [
         "text",
@@ -2553,3 +2553,33 @@ async function pollTask(self: any, apiKey: string, project: string, taskId: stri
     await wait(signal, 8000);
   }
 }
+
+// 估价：只读不扣费。单价取自 models 各自 label 尾部「· N Credits/request|秒」；
+// 按秒模型按本次请求时长合计，图片按张数合计；解析不到单价时返回 null（价签显示供应商结算）。
+definition.getPrice = async function (this: any, request: any): Promise<{ price: string; tips: string; totalAmount: number } | null> {
+  try {
+    const modelId = String(request?.model || "");
+    const model = Array.isArray(definition.models) ? definition.models.find((m: any) => m?.id === modelId) : undefined;
+    const match = model ? String(model.label || "").match(/·\s*([\d.]+)\s*Credits\/(request|秒)\s*$/) : undefined;
+    if (!model || !match) return null;
+    const unit = Number(match[1]);
+    const perSecond = match[2] === "秒";
+    let total = unit;
+    let note = "";
+    if (perSecond) {
+      const duration = Number(request?.duration);
+      if (!Number.isFinite(duration) || duration <= 0) return null; // 时长未知时不猜，按时长计费以实际结算为准
+      total = Math.round(unit * duration * 100) / 100;
+      note = `按秒计费（${duration} 秒）`;
+    } else if (request?.type === "image") {
+      const n = Math.max(1, Math.min(64, Math.floor(Number(request?.n) || 1)));
+      total = unit * n;
+      if (n > 1) note = `${n} 张`;
+    }
+    return { price: `${total} Credits`, tips: ["平台售价，按实际用量结算", note].filter(Boolean).join(" · "), totalAmount: total };
+  } catch {
+    return null;
+  }
+};
+
+export default definition;
